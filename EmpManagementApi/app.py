@@ -33,5 +33,17 @@ def get_employees():
         "employees": employees
     }
 
+@app.get('/employees/<int:employee_id>')
+def get_employee(employee_id):
+    employee = next((emp for emp in employees if emp['id'] == employee_id), None)
+    if employee:
+        return {
+            "employee": employee
+        }
+    else:
+        return {
+            "message": "Employee not found"
+        }, 404
+
 if __name__ == '__main__':
-    app.run(host='0.0.0.0', port=5000, debug=True)
+    app.run(host='127.0.0.1', port=5000, debug=True)
